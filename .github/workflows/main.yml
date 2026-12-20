@@ -1,0 +1,27 @@
+name: Build UWP x64
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore NuGet packages
+        run: nuget restore YouTube.sln
+
+      - name: Build x64 Release
+        run: msbuild YouTube.sln /p:Configuration=Release /p:Platform=x64 /p:AppxBundle=Never /p:UapAppxPackageBuildMode=SideloadOnly /p:GenerateAppxPackageOnBuild=true
+
+      - name: Upload x64 Package
+        uses: actions/upload-artifact@v4
+        with:
+          name: YouTube-x64-Package
+          path: YouTube/AppPackages/
