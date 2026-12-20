@@ -11,8 +11,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Install .NET 4.5 Targeting Pack
-        run: choco install netfx-4.5.2-devpack -y
+      - name: Retarget DiscordBridge to .NET 4.8
+        run: |
+          $file = "YouTube\Discord\Bridge\DiscordBridge.csproj"
+          (Get-Content $file) -replace '<TargetFrameworkVersion>v4.5</TargetFrameworkVersion>', '<TargetFrameworkVersion>v4.8</TargetFrameworkVersion>' | Set-Content $file
 
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
