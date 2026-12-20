@@ -11,6 +11,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Install .NET 4.5 Targeting Pack
+        run: choco install netfx-4.5.2-devpack -y
+
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
